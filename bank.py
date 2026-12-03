@@ -1,0 +1,95 @@
+'''
+This program is a Basic Banking app. It includes the following features:
+Checking Balance
+Money Deposits
+Money Withdrawals
+User Accounts using Dictionary
+Multi Factor Authentication
+'''
+
+accounts = {'alakhe': 2005, 'junior': 2023, 'thando': 2003, 'emihle': 2026}
+
+
+def bank_menu(balance):
+    '''
+    This function allow the user to take action in their Bank account.
+    Checking balance
+    Depositing money
+    Withdrawing money.
+    '''
+    while True:
+        try:
+            option = int(input('\n1. Check your balance'
+                               '\n2. Deposit Money'
+                               '\n3. Withdraw Money'
+                               '\n4. Exit'
+                               '\nPlease choose a valid option '
+                               'from the above: '))
+      
+            if option == 1:
+                print(f'Your balance R{balance}')
+
+            elif option == 2:
+                try:
+                    deposit_amount = int(input('Enter the amount: '))
+                    if deposit_amount <= 0:
+                        print('Please deposit an amount greater than 0.')
+                    else:
+                        balance += deposit_amount  # adding the deposited -
+                        # - amount to the existing balance
+                        print(f'R{deposit_amount} has been deposited'
+                              ' into your account.')
+                except ValueError:
+                    print('Please enter a valid amount.')
+
+            elif option == 3:
+                try:
+                    withdraw = int(input('Please enter the amount you would '
+                                         'like to withdraw: '))
+                    if withdraw <= 0:
+                        print('Please enter an amount greater tham 0.')
+                    elif withdraw > balance:
+                        print('You have insufficient funds to make this '
+                              'withdrawal.')
+                    else:
+                        balance -= withdraw  # withdrawing the amount added -
+                        #  by the user from the existing balance.
+                        print(f'You succesfully withdrew R{withdraw} from '
+                              'your account.')
+                except ValueError:
+                    print('Please enter a valid amount.')
+
+            elif option == 4:
+                print('Thank you for visiting our banking system.')
+                return balance  # keeping the user's balance.
+
+            else:
+                print('Please choose a valid option.')
+    
+        except ValueError:
+            print('Please enter a valid option. ')
+
+
+def register():
+    '''
+    This functions allows a user to create a new account. If a name
+    exits inside the accounts dictionary, it requests the user
+    to enter a new name.
+    '''
+    new_user = input('Please enter your name')
+    if new_user in accounts:
+        print('Please enter a different name. This name already exits')
+        return
+
+    while True:
+        try:
+            new_pin = int(input('Enter a 4 - digit PIN: '))
+            accounts[new_user] = new_pin  # adding the new user -
+            # information inside the accounts dictopnary.
+            print(f'Account created. Welcome {new_user}!')
+            break
+        except ValueError:
+            print('Invalid PIN. Please enter numbers only.')
+
+
+register()
