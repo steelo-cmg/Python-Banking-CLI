@@ -47,7 +47,7 @@ def bank_menu(balance):
                     withdraw = int(input('Please enter the amount you would '
                                          'like to withdraw: '))
                     if withdraw <= 0:
-                        print('Please enter an amount greater tham 0.')
+                        print('Please enter an amount greater than 0.')
                     elif withdraw > balance:
                         print('You have insufficient funds to make this '
                               'withdrawal.')
@@ -76,7 +76,7 @@ def register():
     exits inside the accounts dictionary, it requests the user
     to enter a new name.
     '''
-    new_user = input('Please enter your name')
+    new_user = input('Please enter your name: ')
     if new_user in accounts:
         print('Please enter a different name. This name already exits')
         return
@@ -92,4 +92,60 @@ def register():
             print('Invalid PIN. Please enter numbers only.')
 
 
-register()
+def login():
+    '''
+    This function allows the user to login into their account under certain
+    conditions:
+    They must have an already existing account.
+    They only get three attempts to enter the correct details or the
+    program shuts down.
+    '''
+    attempts = 3
+    while attempts > 0:
+        try:
+            user_name = input('Please enter the name under '
+                              'your account: ').strip().lower()
+            user_password = int(input('Please enter your 4 digit PIN code: '))
+            if user_name in accounts and accounts[user_name] == user_password:
+                print(f'Welcome back, {user_name}')
+                return user_name
+            attempts -= 1
+            print(f'Remaining attempts: {attempts}. Please try again later.')
+        except ValueError:
+            print('Please enter the correct login credentials.')
+
+
+def main_menu():
+    while True:
+        '''
+        This function allows users to:
+        Login
+        Register
+        Exit
+        '''
+        try:
+            print('*****************************************')
+            print('Welcome to the Python CLI Bank.')
+            user_option = int(input('\n1. Register with Python CLI'
+                                    '\n2. Login into your Account'
+                                    '\n3. Exit'
+                                    '\n Please choose an option below: '))
+            if user_option == 1:
+                register()
+            elif user_option == 2:
+                current_user = login()
+                if current_user is not None:
+                    bank_menu(0)
+                else:
+                    print('Login unsuccesful. Please try again')
+                    break
+            elif user_option == 3:
+                print('Thank you for using Python CLIE Bank. Goodbye!')
+            else:
+                print('Please choose a valid option.')
+           
+        except ValueError:
+            print('Please choose a valid option.')
+
+
+main_menu()

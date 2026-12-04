@@ -14,7 +14,7 @@ The goal of this project is to master core Python fundamentals—functions, loop
 - [x] Core ATM menu (`while` loop & input validation)
 - [x] Deposit & withdrawal logic with overdraft protection
 - [x] New user registration (`register()` function)
-- [ ] User login & PIN verification (`login()` function)
+- [x] User login & PIN verification (`login()` function)
 - [ ] Multi-user balances & transaction history (mini-statement)
 - [ ] Money transfers between accounts
 - [ ] Persistent storage using JSON (`accounts.json`)
