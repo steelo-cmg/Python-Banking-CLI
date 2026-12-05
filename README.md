@@ -9,13 +9,13 @@ The goal of this project is to master core Python fundamentals—functions, loop
 - **Balance Inquiry:** View current account balance in Rands (`R`).
 - **Deposits & Withdrawals:** Add or withdraw funds with validation against negative amounts and overdrafts.
 - **Error Handling:** Built-in `try/except` blocks to prevent crashes from invalid menu or amount inputs.
-
+- **Transaction History:** Built-in transaction History option in the menu. Feature is created inside the nested account dictionary as a list.
 ## 🚧 Roadmap (In Progress)
 - [x] Core ATM menu (`while` loop & input validation)
 - [x] Deposit & withdrawal logic with overdraft protection
 - [x] New user registration (`register()` function)
 - [x] User login & PIN verification (`login()` function)
-- [ ] Multi-user balances & transaction history (mini-statement)
+- [x] Multi-user balances & transaction history (mini-statement)
 - [ ] Money transfers between accounts
 - [ ] Persistent storage using JSON (`accounts.json`)
 

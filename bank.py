@@ -7,10 +7,18 @@ User Accounts using Dictionary
 Multi Factor Authentication
 '''
 
-accounts = {'alakhe': 2005, 'junior': 2023, 'thando': 2003, 'emihle': 2026}
+accounts = {
+        'user_1': {'name': 'Alakhe',
+                   'pin': 2005,
+                   'balance': 100,
+                   'history': []},
+        'user_2': {'name': 'Emihle',
+                   'pin': 1005,
+                   'balance': 120,
+                   'history': []}}
 
 
-def bank_menu(balance):
+def bank_menu(user):
     '''
     This function allow the user to take action in their Bank account.
     Checking balance
@@ -22,21 +30,25 @@ def bank_menu(balance):
             option = int(input('\n1. Check your balance'
                                '\n2. Deposit Money'
                                '\n3. Withdraw Money'
-                               '\n4. Exit'
+                               '\n4. Transaction History'
+                               '\n5. Exit'
                                '\nPlease choose a valid option '
                                'from the above: '))
       
             if option == 1:
-                print(f'Your balance R{balance}')
+                print(f'Your balance R{user['balance']}')
 
             elif option == 2:
                 try:
                     deposit_amount = int(input('Enter the amount: '))
                     if deposit_amount <= 0:
+                        user['history'].append(f'Deposit Reversal '
+                                               f'- R{deposit_amount}')
                         print('Please deposit an amount greater than 0.')
                     else:
-                        balance += deposit_amount  # adding the deposited -
-                        # - amount to the existing balance
+                        user['balance'] += deposit_amount  # adding the  -
+                        user['history'].append(f' + R{deposit_amount}')
+                        # - deposited amount to the existing balance
                         print(f'R{deposit_amount} has been deposited'
                               ' into your account.')
                 except ValueError:
@@ -48,20 +60,31 @@ def bank_menu(balance):
                                          'like to withdraw: '))
                     if withdraw <= 0:
                         print('Please enter an amount greater than 0.')
-                    elif withdraw > balance:
+                    elif withdraw > user['balance']:
+                        user['history'].append('Transaction Declined - '
+                                               'Insufficient Funds')
                         print('You have insufficient funds to make this '
                               'withdrawal.')
                     else:
-                        balance -= withdraw  # withdrawing the amount added -
-                        #  by the user from the existing balance.
+                        user['balance'] -= withdraw  # withdrawing the amount -
+                        # added by the user from the existing balance.
+                        user['history'].append(f' -R{withdraw} - Withdrawal')
                         print(f'You succesfully withdrew R{withdraw} from '
                               'your account.')
                 except ValueError:
                     print('Please enter a valid amount.')
 
             elif option == 4:
+                if not user['history']:
+                    print('No transactions under this account have'
+                          ' been processed.')
+                else:
+                    for item in user['history']:
+                        print(item)
+
+            elif option == 5:
                 print('Thank you for visiting our banking system.')
-                return balance  # keeping the user's balance.
+                return user['balance']  # keeping the user's balance.
 
             else:
                 print('Please choose a valid option.')
@@ -74,19 +97,24 @@ def register():
     '''
     This functions allows a user to create a new account. If a name
     exits inside the accounts dictionary, it requests the user
-    to enter a new name.
+    to enter a new name. Once the name does not match, it adds the new user
+    to the accounts dictionary
     '''
-    new_user = input('Please enter your name: ')
-    if new_user in accounts:
-        print('Please enter a different name. This name already exits')
-        return
+    new_user = input('Please enter your name: ').lower()
+    for user in accounts.values():
+        if user["name"] == new_user:
+            print('Please enter a different name. This name already exits')
+            return
 
     while True:
         try:
-            new_pin = int(input('Enter a 4 - digit PIN: '))
-            accounts[new_user] = new_pin  # adding the new user -
-            # information inside the accounts dictopnary.
-            print(f'Account created. Welcome {new_user}!')
+            new_pin = int(input('Enter a 4 digit PIN: '))
+            new_id = f'user_{len(accounts) + 1}'
+            accounts[new_id] = {
+                'name': new_user,
+                'pin': new_pin,
+                'balance': 0
+            }
             break
         except ValueError:
             print('Invalid PIN. Please enter numbers only.')
@@ -106,9 +134,10 @@ def login():
             user_name = input('Please enter the name under '
                               'your account: ').strip().lower()
             user_password = int(input('Please enter your 4 digit PIN code: '))
-            if user_name in accounts and accounts[user_name] == user_password:
-                print(f'Welcome back, {user_name}')
-                return user_name
+            for user in accounts.values():
+                if user['name'].lower() == user_name and user['pin'] == user_password:
+                    print(f'Welcome back, {user_name}')
+                    return user
             attempts -= 1
             print(f'Remaining attempts: {attempts}. Please try again later.')
         except ValueError:
@@ -135,7 +164,7 @@ def main_menu():
             elif user_option == 2:
                 current_user = login()
                 if current_user is not None:
-                    bank_menu(0)
+                    bank_menu(current_user)
                 else:
                     print('Login unsuccesful. Please try again')
                     break
@@ -143,7 +172,7 @@ def main_menu():
                 print('Thank you for using Python CLIE Bank. Goodbye!')
             else:
                 print('Please choose a valid option.')
-           
+          
         except ValueError:
             print('Please choose a valid option.')
 
