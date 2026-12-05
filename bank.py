@@ -4,7 +4,7 @@ Checking Balance
 Money Deposits
 Money Withdrawals
 User Accounts using Dictionary
-Multi Factor Authentication
+Transaction History/Statement
 '''
 
 accounts = {
