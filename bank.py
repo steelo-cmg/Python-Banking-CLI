@@ -183,4 +183,4 @@ def main_menu():
             print('Please choose a valid option.')
 
 
-register()
+main_menu()
