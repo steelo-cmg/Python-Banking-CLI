@@ -3,7 +3,8 @@ This program is a Basic Banking app. It includes the following features:
 Checking Balance
 Money Deposits
 Money Withdrawals
-User Accounts using JSON file.
+Money Transfers
+User Accounts using JSON.
 Transaction History/Statement
 '''
 import json
