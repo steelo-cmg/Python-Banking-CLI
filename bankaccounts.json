@@ -2,26 +2,45 @@
     "user_1": {
         "name": "Alakhe",
         "pin": 2005,
-        "balance": 580,
+        "balance": 600.0,
         "history": [
             " + R500",
-            " -R20 - Withdrawal"
+            " -R20 - Withdrawal",
+            "-R80.0: Transfer to Emihle",
+            " + R600.0",
+            "-R500.00: Transfer to Emihle"
         ]
     },
     "user_2": {
         "name": "Emihle",
         "pin": 1005,
-        "balance": 120,
-        "history": []
+        "balance": 680.0,
+        "history": [
+            "+ R80.0: Transfer from Alakhe",
+            "-R20.0: Transfer to monwabisi",
+            "+ R500.00: Transfer from Alakhe"
+        ]
     },
     "user_3": {
         "name": "monwabisi",
         "pin": 2025,
-        "balance": 800,
+        "balance": 910.0,
         "history": [
             " + R1000",
             "Transaction Declined - Insufficient Funds",
-            " -R200 - Withdrawal"
+            " -R200 - Withdrawal",
+            "+ R20.0: Transfer from Emihle",
+            "+ R90.00: Transfer from thando"
+        ]
+    },
+    "user_4": {
+        "name": "thando",
+        "pin": 2003,
+        "balance": 400.0,
+        "history": [
+            " + R500.0",
+            " -R10.00 - Withdrawal",
+            "-R90.00: Transfer to monwabisi"
         ]
     }
 }

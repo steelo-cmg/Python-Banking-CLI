@@ -31,6 +31,48 @@ def save_accounts(accounts):
         json.dump(accounts, f, indent=4)
 
 
+def money_transfers(user_sender):
+    '''
+    This function allows users to send each other money
+    only if an account exits within the system/JSON File
+    '''
+    recipient = input("Please enter the name under the "
+                      "recipient's account.").lower()
+    recipient_account = None
+    for user in accounts.values():
+        if user["name"].lower() == recipient:
+            recipient_account = user
+            print(f"{recipient_account["name"]} found!")
+            break
+    if recipient_account is None:
+        print("User not found.")
+        return
+    if recipient_account == user_sender:
+        print("You cannot transfer money into your own account: ")
+        return
+    try:
+        amount = float(input("Please enter ther amount you'd like to "
+                             "transfer: R"))
+        if amount <= 0:
+            print('Please enter an amount greater than 0.')
+        elif amount > user_sender["balance"]:
+            user_sender["history"].append(f"Insufficient funds to make "
+                                          f"this transfer:"
+                                          f"\n Amount: R{amount:.2f}")
+            print("You have insufficient funds to make this transfer")
+        else:
+            user_sender["balance"] -= amount
+            recipient_account["balance"] += amount
+            user_sender["history"].append(f"-R{amount:.2f}: Transfer"
+                                          f" to {recipient_account["name"]}")
+            recipient_account["history"].append(f"+ R{amount:.2f}: Transfer "
+                                                f"from {user_sender["name"]}")
+            save_accounts(accounts)
+            print(f"R{amount:.2f} successfully transferred to {recipient}!")
+    except ValueError:
+        print('Please enter a valid amount.')
+
+
 def bank_menu(user):
     '''
     This function allow the user to take action in their Bank account.
@@ -44,19 +86,20 @@ def bank_menu(user):
                                '\n2. Deposit Money'
                                '\n3. Withdraw Money'
                                '\n4. Transaction History'
-                               '\n5. Exit'
+                               '\n5. Money Transfer'
+                               '\n6. Exit'
                                '\nPlease choose a valid option '
                                'from the above: '))
-      
+  
             if option == 1:
-                print(f"Your balance R{user['balance']}")
+                print(f"Your balance R{user['balance']:.2f}")
 
             elif option == 2:
                 try:
-                    deposit_amount = int(input('Enter the amount: '))
+                    deposit_amount = float(input('Enter the amount: R'))
                     if deposit_amount <= 0:
                         user['history'].append(f"Deposit Reversal "
-                                               f"- R{deposit_amount}")
+                                               f"- R{deposit_amount:.2f}")
                         save_accounts(accounts)
                         print('Please deposit an amount greater than 0.')
                     else:
@@ -64,15 +107,15 @@ def bank_menu(user):
                         user['history'].append(f" + R{deposit_amount}")
                         save_accounts(accounts)
                         # - deposited amount to the existing balance
-                        print(f"R{deposit_amount} has been deposited"
+                        print(f"R{deposit_amount:.2f} has been deposited"
                               " into your account.")
                 except ValueError:
                     print('Please enter a valid amount.')
 
             elif option == 3:
                 try:
-                    withdraw = int(input('Please enter the amount you would '
-                                         'like to withdraw: '))
+                    withdraw = float(input('Please enter the amount you would '
+                                           'like to withdraw: R'))
                     if withdraw <= 0:
                         print('Please enter an amount greater than 0.')
                     elif withdraw > user['balance']:
@@ -85,9 +128,10 @@ def bank_menu(user):
                     else:
                         user['balance'] -= withdraw  # withdrawing the amount -
                         # added by the user from the existing balance.
-                        user['history'].append(f" -R{withdraw} - Withdrawal")
+                        user['history'].append(f" -R{withdraw:.2f} - "
+                                               "Withdrawal")
                         save_accounts(accounts)
-                        print(f"You succesfully withdrew R{withdraw} from "
+                        print(f"You succesfully withdrew R{withdraw:.2f} from "
                               "your account.")
                 except ValueError:
                     print('Please enter a valid amount.')
@@ -101,6 +145,9 @@ def bank_menu(user):
                         print(item)
 
             elif option == 5:
+                money_transfers(user)
+
+            elif option == 6:
                 print('Thank you for visiting our banking system.')
                 return user['balance']  # keeping the user's balance.
 
