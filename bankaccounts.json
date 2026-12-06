@@ -1,0 +1,27 @@
+{
+    "user_1": {
+        "name": "Alakhe",
+        "pin": 2005,
+        "balance": 580,
+        "history": [
+            " + R500",
+            " -R20 - Withdrawal"
+        ]
+    },
+    "user_2": {
+        "name": "Emihle",
+        "pin": 1005,
+        "balance": 120,
+        "history": []
+    },
+    "user_3": {
+        "name": "monwabisi",
+        "pin": 2025,
+        "balance": 800,
+        "history": [
+            " + R1000",
+            "Transaction Declined - Insufficient Funds",
+            " -R200 - Withdrawal"
+        ]
+    }
+}

@@ -17,7 +17,7 @@ The goal of this project is to master core Python fundamentals—functions, loop
 - [x] User login & PIN verification (`login()` function)
 - [x] Multi-user balances & transaction history (mini-statement)
 - [ ] Money transfers between accounts
-- [ ] Persistent storage using JSON (`accounts.json`)
+- [x] Persistent storage using JSON (`bankaccounts.json`)
 
 ## 🛠️ Tech Stack
 - **Language:** Python 3

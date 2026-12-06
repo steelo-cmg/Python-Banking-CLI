@@ -3,19 +3,32 @@ This program is a Basic Banking app. It includes the following features:
 Checking Balance
 Money Deposits
 Money Withdrawals
-User Accounts using Dictionary
+User Accounts using JSON file.
 Transaction History/Statement
 '''
+import json
 
-accounts = {
-        'user_1': {'name': 'Alakhe',
-                   'pin': 2005,
-                   'balance': 100,
-                   'history': []},
-        'user_2': {'name': 'Emihle',
-                   'pin': 1005,
-                   'balance': 120,
-                   'history': []}}
+
+def load_accounts():
+    '''
+    This function opens the JSON file where the uses data is stored.
+    '''
+    with open("bankaccounts.json", "r") as f:
+        data = json.load(f)
+        return data
+
+
+accounts = load_accounts()  # this variables stores the load_accounts function-
+# inside it.
+
+
+def save_accounts(accounts):
+    '''
+    This functions opens and writes inside the JSON files where user data is 
+    stored.
+    '''
+    with open("bankaccounts.json", "w+") as f:
+        json.dump(accounts, f, indent=4)
 
 
 def bank_menu(user):
@@ -44,10 +57,12 @@ def bank_menu(user):
                     if deposit_amount <= 0:
                         user['history'].append(f"Deposit Reversal "
                                                f"- R{deposit_amount}")
+                        save_accounts(accounts)
                         print('Please deposit an amount greater than 0.')
                     else:
                         user['balance'] += deposit_amount  # adding the  -
                         user['history'].append(f" + R{deposit_amount}")
+                        save_accounts(accounts)
                         # - deposited amount to the existing balance
                         print(f"R{deposit_amount} has been deposited"
                               " into your account.")
@@ -61,14 +76,17 @@ def bank_menu(user):
                     if withdraw <= 0:
                         print('Please enter an amount greater than 0.')
                     elif withdraw > user['balance']:
+                        save_accounts(accounts)
                         user['history'].append("Transaction Declined - "
                                                "Insufficient Funds")
+                        save_accounts(accounts)
                         print('You have insufficient funds to make this '
                               'withdrawal.')
                     else:
                         user['balance'] -= withdraw  # withdrawing the amount -
                         # added by the user from the existing balance.
                         user['history'].append(f" -R{withdraw} - Withdrawal")
+                        save_accounts(accounts)
                         print(f"You succesfully withdrew R{withdraw} from "
                               "your account.")
                 except ValueError:
@@ -120,6 +138,7 @@ def register():
                     'balance': 0,
                     'history': []
             }
+            save_accounts(accounts)
             break
         except ValueError:
             print('Invalid PIN. Please enter numbers only.')
@@ -174,11 +193,11 @@ def main_menu():
                     print('Login unsuccesful. Please try again')
                     break
             elif user_option == 3:
-                print('Thank you for using Python CLIE Bank. Goodbye!')
+                print('Thank you for using Python CLI Bank. Goodbye!')
                 break
             else:
                 print('Please choose a valid option.')
-          
+        
         except ValueError:
             print('Please choose a valid option.')
 
