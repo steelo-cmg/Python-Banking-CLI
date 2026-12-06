@@ -36,21 +36,21 @@ def bank_menu(user):
                                'from the above: '))
       
             if option == 1:
-                print(f'Your balance R{user['balance']}')
+                print(f"Your balance R{user['balance']}")
 
             elif option == 2:
                 try:
                     deposit_amount = int(input('Enter the amount: '))
                     if deposit_amount <= 0:
-                        user['history'].append(f'Deposit Reversal '
-                                               f'- R{deposit_amount}')
+                        user['history'].append(f"Deposit Reversal "
+                                               f"- R{deposit_amount}")
                         print('Please deposit an amount greater than 0.')
                     else:
                         user['balance'] += deposit_amount  # adding the  -
-                        user['history'].append(f' + R{deposit_amount}')
+                        user['history'].append(f" + R{deposit_amount}")
                         # - deposited amount to the existing balance
-                        print(f'R{deposit_amount} has been deposited'
-                              ' into your account.')
+                        print(f"R{deposit_amount} has been deposited"
+                              " into your account.")
                 except ValueError:
                     print('Please enter a valid amount.')
 
@@ -61,16 +61,16 @@ def bank_menu(user):
                     if withdraw <= 0:
                         print('Please enter an amount greater than 0.')
                     elif withdraw > user['balance']:
-                        user['history'].append('Transaction Declined - '
-                                               'Insufficient Funds')
+                        user['history'].append("Transaction Declined - "
+                                               "Insufficient Funds")
                         print('You have insufficient funds to make this '
                               'withdrawal.')
                     else:
                         user['balance'] -= withdraw  # withdrawing the amount -
                         # added by the user from the existing balance.
-                        user['history'].append(f' -R{withdraw} - Withdrawal')
-                        print(f'You succesfully withdrew R{withdraw} from '
-                              'your account.')
+                        user['history'].append(f" -R{withdraw} - Withdrawal")
+                        print(f"You succesfully withdrew R{withdraw} from "
+                              "your account.")
                 except ValueError:
                     print('Please enter a valid amount.')
 
@@ -102,18 +102,23 @@ def register():
     '''
     new_user = input('Please enter your name: ').lower()
     for user in accounts.values():
-        if user["name"] == new_user:
+        if user["name"].lower() == new_user:
             print('Please enter a different name. This name already exits')
             return
 
     while True:
         try:
             new_pin = int(input('Enter a 4 digit PIN: '))
+            if 1000 <= new_pin <= 9999:
+                print(f'You are now registered. Welcome, {new_user} ')
+            else:
+                print('Please enter a 4 digit PIN.')
             new_id = f'user_{len(accounts) + 1}'
             accounts[new_id] = {
-                'name': new_user,
-                'pin': new_pin,
-                'balance': 0
+                    'name': new_user,
+                    'pin': new_pin,
+                    'balance': 0,
+                    'history': []
             }
             break
         except ValueError:
@@ -170,6 +175,7 @@ def main_menu():
                     break
             elif user_option == 3:
                 print('Thank you for using Python CLIE Bank. Goodbye!')
+                break
             else:
                 print('Please choose a valid option.')
           
@@ -177,4 +183,4 @@ def main_menu():
             print('Please choose a valid option.')
 
 
-main_menu()
+register()
