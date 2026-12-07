@@ -91,7 +91,7 @@ def bank_menu(user):
                                '\n6. Exit'
                                '\nPlease choose a valid option '
                                'from the above: '))
-  
+
             if option == 1:
                 print(f"Your balance R{user['balance']:.2f}")
 
