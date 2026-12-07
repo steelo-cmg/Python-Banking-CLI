@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Bank Dashboard</title>
+</head>
+<body>
+    <h1>Welcome, {{user['name']}}</h1>, <a href="/logout">Logout</a>
+    <p>Balance: R{{ "%.2f" |format(user['balance'])}}</p>   
+    <ul>
+        {% for item in user['history'] %}
+            <li>{{ item }}</li>
+        {% else %}
+            <li> No Transactions yet.</li>
+        {% endfor %}    
+    </ul>
+    <hr>
+    <div class="actions-container">
+    <form action="/deposit" method="POST">
+    <input type="number" step="0.01" name="amount" placeholder="Amount R" required>
+    <button type="submit">Deposit</button></form>
+    <form action="/withdraw" method="POST">
+    <input type="number" step="0.01" name="amount" placeholder="Amount R" required> <button type="submit">Withdraw</button></form>
+    <form action="/transfer" method="POST">
+    <input type="text" name="recipient" placeholder="Recipient Name" required> <input type="number" step="0.01" name="amount" placeholder="Amount R" required> <button type="submit">Send Money</button>
+
+
+
+    </form>
+    </div>
+</body>
+</html>

@@ -36,11 +36,25 @@
     "user_4": {
         "name": "thando",
         "pin": 2003,
-        "balance": 400.0,
+        "balance": 910.0,
         "history": [
             " + R500.0",
             " -R10.00 - Withdrawal",
-            "-R90.00: Transfer to monwabisi"
+            "-R90.00: Transfer to monwabisi",
+            "+ R10.00: Transfer from {sender['name']}",
+            "+ R500.00: Transfer from {sender['name']}"
+        ]
+    },
+    "user_5": {
+        "name": "Kungawo",
+        "pin": 2018,
+        "balance": 1480.0,
+        "history": [
+            "+ R2000.00 - Deposit",
+            "- R10.00 - Withdrawal",
+            "- R10.00: Transfer to {recipient_account['name']}",
+            "Declined withdrawal: R5000.00",
+            "- R500.00: Transfer to thando"
         ]
     }
 }
