@@ -7,6 +7,27 @@
 </head>
 <body>
     <h1>Enter Your Information Below</h1>
+    <hr>
+    <div class="card-container">
+        <div class="card">
+            <h3>Fill in the information below.</h3>
+            <form action="/register" method="post">
+                <div>
+                <label for="accountname">Your Name:</label>
+                <input type="text" name="accountname" id="accountname" placeholder="alakhe" maxlength="10" required>
+                </div>
+                <br>
+                <div>
+                <label for="accountpin">Create a Secret 4 Digit Pin</label>
+                <input type="password" name="accountpin" id="accountpin" placeholder="1234" maxlength="4" required>
+                </div>
+                <br>
+                <div>
+                <button type="submit">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
     
 </body>
 </html>

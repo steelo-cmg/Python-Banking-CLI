@@ -7,6 +7,27 @@
 </head>
 <body>
     <h1>Welcome Back User</h1>
+        <div class="card-container">
+        <div class="card">
+            <h3>Fill in the information below.</h3>
+            <form action="/login" method="post">
+                <div>
+                <label for="loginname">Enter account name</label>
+                <input type="text" name="loginname" id="loginname" placeholder="alakhe" maxlength="10" required>
+                </div>
+                <br>
+                <div>
+                <label for="loginpin">Enter your pin</label>
+                <input type="password" name="loginpin" id="loginpin" placeholder="1234" maxlength="4" required>
+                </div>
+                <br>
+                <div>
+                <button type="submit">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
     
 </body>
 </html>
